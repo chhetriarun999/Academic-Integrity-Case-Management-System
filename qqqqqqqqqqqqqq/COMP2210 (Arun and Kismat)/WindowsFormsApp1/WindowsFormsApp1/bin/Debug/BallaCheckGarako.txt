@@ -1,0 +1,44 @@
+=== NEW INFO FILE ===
+
+==================================================
+STUDENT REPORT START
+Saved On: 2025-11-20 14:56:15
+--------------------------------------------------
+Student Name: Arun kmbkjh
+Student Number: t5454
+Student Email: chhetri areun999
+Faculty Name 1: asdlfkj
+Form Date 1: 2025-11-27
+Course Name/Number: sdf
+Assignment Number: sdf
+Faculty Name 2: asdf
+Term/Semester: jhk
+Violation Description: kjnkj
+Check 1: False
+Check 2: False
+Faculty Signature: kjkjh
+Faculty Name 3: jk
+Form Date 2: 2025-11-20
+STUDENT REPORT END
+
+==================================================
+STUDENT REPORT START
+Saved On: 2025-11-20 14:56:27
+--------------------------------------------------
+Student Name: Arun kmbkjh
+Student Number: t5454
+Student Email: chhetri areun999
+Faculty Name 1: asdlfkj
+Form Date 1: 2025-11-27
+Course Name/Number: sdf
+Assignment Number: sdf
+Faculty Name 2: asdf
+Term/Semester: jhk
+Violation Description: kjnkj
+Check 1: False
+Check 2: False
+Faculty Signature: kjkjh
+Faculty Name 3: jk
+Form Date 2: 2025-11-20
+STUDENT REPORT END
+

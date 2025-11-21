@@ -1,0 +1,11 @@
+=== FORM3 DATA ===
+
+Student Name: sAcsasc
+Check 1: False
+Check 2: False
+Student Email: sadfsaf
+Student Signature: sadfsaf
+Date Student Entered: 2025-11-27
+Date Faculty Entered: 2025-11-11
+Faculty Signature: asdfasdf
+Faculty Name: asfdsaf
