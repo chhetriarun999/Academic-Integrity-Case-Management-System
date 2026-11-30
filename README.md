@@ -1,5 +1,16 @@
 # Academic Integrity Case Management System
 
+## Visual Project Walkthrough
+
+[![View Project Walkthrough](https://img.shields.io/badge/View_Project_Walkthrough-PDF-003143?style=for-the-badge&logo=adobeacrobatreader)](docs/Academic-Integrity-Project-Walkthrough.pdf)
+
+Explore the application interface, case management workflow,
+role-based permissions, and technical architecture without
+installing the application.
+
+---
+
+
 A Windows desktop educational prototype that translates the five-page on-campus academic integrity case report into a guided, role-aware workflow. Originally developed as a collaborative COMP 2210 course project by Arun and Kismat; modernized in a single-window WinForms design inspired by the myTRU portal.
 
 ## Features
