@@ -1,68 +1,62 @@
 # Academic Integrity Case Management System
 
-A C# Windows Forms desktop prototype that digitizes a multi-stage academic integrity case-reporting workflow. Originally developed as a collaborative COMP 2210 (Programming Methods) project at Thompson Rivers University.
-
-> **Educational demonstration only.** This is not an official university system. Do not enter real student information or use it for institutional decisions. Demo login and local files are not secure authentication or encrypted records storage.
+A Windows desktop educational prototype that translates the five-page on-campus academic integrity case report into a guided, role-aware workflow. Originally developed as a collaborative COMP 2210 course project by Arun and Kismat; modernized in a single-window WinForms design inspired by the myTRU portal.
 
 ## Features
 
-- Seven Windows Forms screens covering login, dashboard, case report, student/faculty review, department/dean review, and separate faculty/student comments.
-- Demonstration role-based editing for faculty, students and department reviewers.
-- Create, open, edit and delete case reports with input validation and delete confirmation.
-- Local tab-separated case index and separate per-case workflow files.
-- Python command-line statistics for counting cases and distinct student numbers.
-- Original Windows Forms designer files and embedded resources retained.
+- Teal-and-white demo login, case dashboard, search and scrollable workspace.
+- Multiple cases per student, with unique case IDs and independent saved sections.
+- Draft and release a faculty report; student acknowledgment; faculty follow-up; department chair and dean review.
+- Separate faculty and student comments, role-aware page navigation, service-layer edit checks, and locked submitted steps.
+- Local XML storage, revision checks, draft deletion with confirmation, and aggregate Python statistics.
 
-## Technology
+## Getting started
 
-C# · .NET Framework 4.8 · Windows Forms · Python 3 (optional statistics) · Git
+Requires Windows, Visual Studio 2022 with **.NET desktop development** and the **.NET Framework 4.8 targeting pack**. Open `AcademicIntegrity.sln`, build, then press F5. Python 3 is optional for statistics and their tests.
 
-## Structure
-
-```text
-AcademicIntegrity.sln
-src/AcademicIntegrity/
-  AcademicIntegrity.csproj
-  Program.cs
-  App.config
-  Forms/                  # Forms, Designer.cs and .resx together
-  Services/CaseStore.cs   # Local case file operations
-  Properties/             # Assembly, resources and settings
-scripts/case_statistics.py
-tests/test_case_statistics.py
-docs/manual-testing.md
-.github/workflows/build.yml
-```
-
-## Run locally (Windows)
-
-1. Install Visual Studio 2022 with the **.NET desktop development** workload and .NET Framework 4.8 targeting pack.
-2. Open `AcademicIntegrity.sln`.
-3. Build the solution and press F5.
-
-### Demo accounts
+### Sample accounts
 
 | Role | Username | Password |
 |---|---|---|
 | Faculty | `faculty` | `faculty` |
-| Student | `stu-demo` | `student` |
-| Department chair / dean | `department` | `department` |
+| Student | `stu-DEMO-001` | `student` |
+| Other student | `stu-DEMO-002` | `student` |
+| Department chair | `chair` | `chair` |
+| Dean | `dean` | `dean` |
 
-Use fictional names and student numbers only. Faculty can create a report; open a saved case on the dashboard before accessing later stages. The demo permits one report per student number per year. Demo student accounts are not tied to real identities or individual access permissions.
+Use fictional student numbers such as `DEMO-001` when creating reports. The login screen also offers sample account selection. Faculty can save a draft or release a completed report to that student's matching demo account. The chair and dean see cases when the preceding step is submitted. Student statements are hidden from faculty in the app; the chair and dean can read them, not edit them. Faculty can see the student acknowledgment read-only. Students cannot access chair/dean or faculty follow-up pages.
 
-## Storage and statistics
+## Project structure
 
-The refactor uses `Documents/Academic Integrity Demo/<year>/cases.tsv` and a separate directory for each case's workflow sections. Earlier coursework data in `Documents/COMP2210 Reports` is not migrated or modified. Do not manually mix old master files into the new format.
-
-For optional statistics (Python 3, standard library only):
-
-```powershell
-python scripts/case_statistics.py "$env:USERPROFILE\Documents\Academic Integrity Demo\2026\cases.tsv"
-python -m unittest discover -s tests
+```text
+AcademicIntegrity.sln
+src/AcademicIntegrity/
+  Forms/MainForm.cs         # Single-window UI
+  Models/CaseRecord.cs      # Case and workflow models
+  Services/CaseRepository.cs # Demo identity, persistence and authorization
+  Program.cs
+  AcademicIntegrity.csproj
+scripts/case_statistics.py
+tests/WorkflowTests/       # C# workflow test executable
+tests/test_case_statistics.py
+docs/manual-testing.md
 ```
 
-Use the appropriate year and Documents location for your computer. Deleting a case shows the updated count inside the C# app; the Python utility can also be run separately.
+## Testing
 
-## Verification and limitations
+From a Visual Studio Developer PowerShell:
 
-GitHub Actions builds the solution on Windows and runs Python unit tests. See [manual testing](docs/manual-testing.md) for the Windows UI workflow. The app is a learning prototype: authentication, authorization, privacy, audit logging, concurrency, and secure deployment require further work. Review the rights to embedded university branding before distributing beyond the portfolio. Original contributors and Git history are preserved. Generated files and sample report dumps are excluded from the working tree; earlier Git history remains unchanged.
+```powershell
+msbuild AcademicIntegrity.sln /restore /p:Configuration=Release
+msbuild tests/WorkflowTests/WorkflowTests.csproj /p:Configuration=Release
+.\tests\WorkflowTests\bin\Release\WorkflowTests.exe
+python -m unittest discover -s tests -v
+```
+
+See [manual testing](docs/manual-testing.md) for the UI checklist. GitHub Actions runs the Windows build, C# workflow checks and Python tests on push and pull requests.
+
+## Local storage and limitations
+
+Case files are stored in `%LOCALAPPDATA%\AcademicIntegrityDemo\Cases-v2`, outside the repository. The old TSV data is not migrated or deleted. Use fictional data only: shared sample passwords, plaintext local files, and application-level role checks are not secure authentication or protection against someone accessing the underlying filesystem. This is a single-user desktop demo, not an official TRU system, and it does not synchronize across computers. Typed sign-offs are not verified digital signatures; evidence is recorded as a reference/description, not uploaded; no emails or real case packages are transmitted. Dean completion is a demo workflow endpoint, not an academic integrity decision. Institutional deployment would require secure identity, server-side authorization, audit logging, encrypted storage, evidence handling and policy review.
+
+Inspired by the user-supplied TRU on-campus case report (May 2020) and myTRU portal design. No affiliation or endorsement is implied.

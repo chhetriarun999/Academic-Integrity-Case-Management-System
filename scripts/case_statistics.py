@@ -1,29 +1,29 @@
-"""Count valid case reports in the local TSV file (no personal data printed)."""
+"""Summarize fictional v2 case XML records without printing names or IDs."""
 import argparse
-import csv
 from pathlib import Path
+import xml.etree.ElementTree as ET
 
 
-def summarize(path):
-    with Path(path).open(encoding="utf-8-sig", newline="") as stream:
-        rows = csv.reader(stream, delimiter="\t", quoting=csv.QUOTE_NONE)
-        header = next(rows, None)
-        if not header or len(header) != 15 or header[1] != "StudentNumber":
-            raise ValueError("Not an Academic Integrity case index")
-        valid = [row for row in rows if len(row) == 15 and row[1].strip()]
-    return len(valid), len({row[1].strip().casefold() for row in valid})
+def summarize(folder):
+    count, students = 0, set()
+    for path in Path(folder).glob('*.xml'):
+        record = ET.parse(path).getroot()
+        number = (record.findtext('StudentNumber') or '').strip()
+        if record.tag != 'CaseRecord' or not number:
+            raise ValueError(f'Invalid case file: {path.name}')
+        count += 1
+        students.add(number.casefold())
+    return count, len(students)
 
 
-def main():
+if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("path", type=Path)
+    parser.add_argument('folder', type=Path)
     args = parser.parse_args()
+    if not args.folder.is_dir():
+        parser.error('Case directory does not exist')
     try:
-        records, students = summarize(args.path)
-    except (OSError, ValueError) as exc:
-        parser.exit(1, f"Error: {exc}\n")
-    print(f"Total records: {records}\nDistinct students: {students}")
-
-
-if __name__ == "__main__":
-    main()
+        cases, students = summarize(args.folder)
+    except (ValueError, OSError, ET.ParseError) as exc:
+        parser.exit(1, f'Error: {exc}\n')
+    print(f'Total cases: {cases}\nDistinct students: {students}')

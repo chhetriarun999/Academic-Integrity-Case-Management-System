@@ -10,8 +10,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: microsoft/setup-msbuild@v2
-      - name: Build .NET Framework solution
+      - name: Build application
         run: msbuild AcademicIntegrity.sln /restore /p:Configuration=Release /p:Platform="Any CPU"
+      - name: Build workflow tests
+        run: msbuild tests/WorkflowTests/WorkflowTests.csproj /p:Configuration=Release
+      - name: Run workflow tests
+        run: .\tests\WorkflowTests\bin\Release\WorkflowTests.exe
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

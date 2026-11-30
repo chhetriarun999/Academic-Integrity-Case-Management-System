@@ -1,0 +1,12 @@
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{BA2C3D18-43F0-4D21-B8D9-4B0F2E820985}</ProjectGuid>
+    <OutputType>Exe</OutputType><RootNamespace>AcademicIntegrity.Tests</RootNamespace><AssemblyName>WorkflowTests</AssemblyName><TargetFrameworkVersion>v4.8</TargetFrameworkVersion><OutputPath>bin\$(Configuration)\</OutputPath><LangVersion>7.3</LangVersion>
+  </PropertyGroup>
+  <ItemGroup><Reference Include="System"/><Reference Include="System.Core"/><Reference Include="System.Xml"/></ItemGroup>
+  <ItemGroup><Compile Include="WorkflowTests.cs"/><Compile Include="..\..\src\AcademicIntegrity\Models\CaseRecord.cs"><Link>CaseRecord.cs</Link></Compile><Compile Include="..\..\src\AcademicIntegrity\Services\CaseRepository.cs"><Link>CaseRepository.cs</Link></Compile></ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

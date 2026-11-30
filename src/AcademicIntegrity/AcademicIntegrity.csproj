@@ -9,6 +9,8 @@
     <RootNamespace>AcademicIntegrity</RootNamespace>
     <AssemblyName>AcademicIntegrity</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <LangVersion>7.3</LangVersion>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
@@ -47,80 +49,15 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Forms\LoginForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Forms\LoginForm.Designer.cs">
-      <DependentUpon>LoginForm.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Forms\CaseReportForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Forms\CaseReportForm.Designer.cs">
-      <DependentUpon>CaseReportForm.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Forms\StudentFacultyReviewForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Forms\StudentFacultyReviewForm.Designer.cs">
-      <DependentUpon>StudentFacultyReviewForm.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Forms\DepartmentDeanReviewForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Forms\DepartmentDeanReviewForm.Designer.cs">
-      <DependentUpon>DepartmentDeanReviewForm.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Forms\FacultyCommentsForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Forms\FacultyCommentsForm.Designer.cs">
-      <DependentUpon>FacultyCommentsForm.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Forms\StudentCommentsForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Forms\StudentCommentsForm.Designer.cs">
-      <DependentUpon>StudentCommentsForm.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Forms\DashboardForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Forms\DashboardForm.Designer.cs">
-      <DependentUpon>DashboardForm.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Program.cs" />
-    <Compile Include="Services\CaseStore.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
-    <EmbeddedResource Include="Forms\LoginForm.resx">
-      <LogicalName>AcademicIntegrity.LoginForm.resources</LogicalName>
-      <DependentUpon>LoginForm.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\CaseReportForm.resx">
-      <LogicalName>AcademicIntegrity.CaseReportForm.resources</LogicalName>
-      <DependentUpon>CaseReportForm.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\StudentFacultyReviewForm.resx">
-      <LogicalName>AcademicIntegrity.StudentFacultyReviewForm.resources</LogicalName>
-      <DependentUpon>StudentFacultyReviewForm.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\DepartmentDeanReviewForm.resx">
-      <LogicalName>AcademicIntegrity.DepartmentDeanReviewForm.resources</LogicalName>
-      <DependentUpon>DepartmentDeanReviewForm.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\FacultyCommentsForm.resx">
-      <LogicalName>AcademicIntegrity.FacultyCommentsForm.resources</LogicalName>
-      <DependentUpon>FacultyCommentsForm.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\StudentCommentsForm.resx">
-      <LogicalName>AcademicIntegrity.StudentCommentsForm.resources</LogicalName>
-      <DependentUpon>StudentCommentsForm.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\DashboardForm.resx">
-      <LogicalName>AcademicIntegrity.DashboardForm.resources</LogicalName>
-      <DependentUpon>DashboardForm.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Properties\Resources.resx">
+
+<Compile Include="Program.cs" />
+    <Compile Include="Forms\MainForm.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Models\CaseRecord.cs" />
+    <Compile Include="Services\CaseRepository.cs" />
+
+<Compile Include="Properties\AssemblyInfo.cs" />
+
+<EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
@@ -144,4 +81,11 @@
     <None Include="App.config" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <ItemGroup>
+    <Compile Include="UI\PortalTheme.cs" />
+    <EmbeddedResource Include="UI\theme.css">
+      <LogicalName>AcademicIntegrity.UI.theme.css</LogicalName>
+    </EmbeddedResource>
+    <None Include="app.manifest" />
+  </ItemGroup>
 </Project>

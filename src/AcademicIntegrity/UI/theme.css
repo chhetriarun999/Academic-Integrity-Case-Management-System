@@ -1,0 +1,21 @@
+/* Design tokens for the native WinForms portal.
+   PortalTheme.cs reads this :root block; this is not a browser stylesheet.
+   Values are six-digit hex colors; font sizes are in points. */
+:root {
+  --primary: #003143;
+  --primary-hover: #08495D;
+  --primary-pressed: #002431;
+  --accent: #006C76;
+  --text: #182B34;
+  --muted: #52636B;
+  --canvas: #F1F5F6;
+  --surface: #FFFFFF;
+  --border: #CBD8DC;
+  --hover: #EDF5F6;
+  --selection: #D6EDEF;
+  --alternate: #F6F9FA;
+  --readonly: #EFF3F4;
+  --header-muted: #BBDDE2;
+  --font-family: Segoe UI;
+  --font-size: 11pt;
+}
