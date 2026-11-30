@@ -1,0 +1,25 @@
+# Visual Studio and .NET build outputs
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.pdb
+*.exe
+*.dll
+*.cache
+TestResults/
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+# Local case data
+cases.tsv
+case-sections/
+MasterFile_*.txt
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
